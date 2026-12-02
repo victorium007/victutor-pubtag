@@ -6,7 +6,7 @@ import { getStore } from '@netlify/blobs';
 
 const HE = ['א', 'ב', 'ג', 'ד', 'ה', 'ו'];
 const KIND = { mcq: 'רב־ברירה', tf: 'נכון / לא נכון', iss: 'זיהוי סוגיות' };
-const VIEW = { mcq: 'רב־ברירה', tf: 'נכון / לא נכון', issues: 'זיהוי סוגיות', kb: 'מאגר ידע', search: 'חיפוש' };
+const VIEW = { mcq: 'רב־ברירה', tf: 'נכון / לא נכון', issues: 'זיהוי סוגיות', kb: 'מאגר ידע', search: 'חיפוש', unit: 'החלפת יחידה' };
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const pct = (a, b) => (b ? Math.round((100 * a) / b) + '%' : '—');
 const day = (d) => d.toISOString().slice(0, 10);
@@ -70,7 +70,7 @@ function html(rows, label) {
     if (q.kind === 'mcq') detail = 'בחירות: ' + Object.entries(q.picks).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${HE[k] || k} – ${v}`).join(', ');
     if (q.kind === 'iss') detail = [Object.keys(q.miss).length ? 'הוחמצו: ' + top(q.miss) : '', Object.keys(q.wrong).length ? 'סומנו בטעות: ' + top(q.wrong) : ''].filter(Boolean).join('<br>');
     const name = { mcq: 'שאלה', tf: 'טענה', iss: 'אירוע' }[q.kind] + ' ' + (q.q + 1);
-    return [`${KIND[q.kind]} · ${name}`, esc(q.label), q.n, pct(q.ok, q.n), detail];
+    return [`${esc(q.unit || '—')}<br>${KIND[q.kind]} · ${name}`, esc(q.label), q.n, pct(q.ok, q.n), detail];
   });
 
   // חיפושים

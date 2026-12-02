@@ -22,6 +22,7 @@
   window.VT = {
     start: function (u, v) { unit = u || ''; push({ t: 'visit', view: v, ref: (document.referrer || '').slice(0, 120) }); setTimeout(flush, 3000); },
     view: function (v) { push({ t: 'view', view: v }); },
+    unit: function (u) { unit = u || ''; push({ t: 'view', view: 'unit' }); },
     answer: function (kind, i, text, r) { push({ t: 'answer', kind: kind, q: i, qid: kind + '-' + i + '-' + hash(text), label: String(text || '').slice(0, 90), pick: r.pick, miss: r.miss, wrong: r.wrong, ok: !!r.ok }); },
     search: function (term) {
       clearTimeout(sTimer);
