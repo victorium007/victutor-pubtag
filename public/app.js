@@ -179,18 +179,39 @@ function renderKb(){
 }
 
 // ----- יחידות -----
+// יחידות עם meta.group מוצגות ככפתור אחד שפותח תפריט משני (למשל: יסודות דיני חברות → יחידה 1, יחידה 2)
+var openGroup = null;
+function unitBtn(u, label){
+  var b = el('button','', label); b.type = 'button';
+  b.setAttribute('aria-current', String(u === U));
+  b.onclick = function(){ if (u !== U){ setUnit(u, true); go(currentView()); } };
+  return b;
+}
 function renderUnitNav(){
-  var nav = document.getElementById('units');
+  var nav = document.getElementById('units'), sub = document.getElementById('subunits');
   Array.prototype.slice.call(nav.querySelectorAll('button')).forEach(function(b){ nav.removeChild(b); });
+  sub.textContent = '';
+  var seen = {};
   UNITS.forEach(function(u){
-    var b = el('button','', u.data.meta.short || u.data.meta.unit); b.type = 'button';
-    b.setAttribute('aria-current', String(u === U));
-    b.onclick = function(){ if (u !== U){ setUnit(u, true); go(currentView()); } };
+    var g = u.data.meta.group;
+    if (!g){ nav.appendChild(unitBtn(u, u.data.meta.short || u.data.meta.unit)); return; }
+    if (seen[g]) return; seen[g] = 1;
+    var b = el('button','grp', g); b.type = 'button';
+    b.setAttribute('aria-current', String(U.data.meta.group === g));
+    b.setAttribute('aria-expanded', String(openGroup === g));
+    b.setAttribute('aria-controls', 'subunits');
+    b.appendChild(el('span','caret', openGroup === g ? '▴' : '▾'));
+    b.onclick = function(){ openGroup = openGroup === g ? null : g; renderUnitNav(); };
     nav.appendChild(b);
   });
+  if (openGroup){
+    sub.appendChild(el('span','lbl', openGroup + ':'));
+    UNITS.forEach(function(u){ if (u.data.meta.group === openGroup) sub.appendChild(unitBtn(u, u.data.meta.sub || u.data.meta.short)); });
+  }
+  sub.hidden = !openGroup;
 }
 function setUnit(u, track){
-  U = u; D = u.data; KEY = u.key;
+  U = u; D = u.data; KEY = u.key; openGroup = D.meta.group || null;
   try { localStorage.setItem('victutor-unit', u.id); } catch (e) {}
   loadState();
   topics = []; D.mcq.forEach(function(q){ if (topics.indexOf(q.topic) < 0) topics.push(q.topic); });
@@ -200,7 +221,7 @@ function setUnit(u, track){
   document.getElementById('tf-n').textContent = D.tf.length;
   document.title = 'מתרגל תאגידים ציבוריים תשפ״ז · ' + (D.meta.short || D.meta.unit);
   renderUnitNav(); renderFilters(); renderMcq(); stats(); renderTf(); tfStats(); renderIss(); isStats(); renderKb();
-  if (track) VT.unit(D.meta.unit);
+  if (track) VT.unit(D.meta.track || D.meta.unit);
 }
 
 // ----- ניווט: #<יחידה>/<לשונית>; קישור ישן #<לשונית> נשאר ביחידה הנוכחית -----
@@ -289,5 +310,5 @@ var start = parseHash().u, last = null;
 try { last = unitById(localStorage.getItem('victutor-unit')); } catch (e) {}
 setUnit(start || last || UNITS[0], false);
 route(); runSearch();
-VT.start(D.meta.unit, currentView());
+VT.start(D.meta.track || D.meta.unit, currentView());
 })();

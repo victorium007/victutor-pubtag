@@ -128,6 +128,10 @@ footer{color:var(--muted);font-size:14px;padding:0 0 40px}
 .units button{border-color:var(--line);background:var(--card);color:var(--ink);font-weight:600;padding:6px 14px;border-radius:999px;font-size:15px}
 .units button[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:var(--card)}
 .units .lbl{align-self:center;color:var(--muted);font-size:14px;margin-inline-end:4px}
+.units button.grp[aria-current="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.units .caret{margin-inline-start:6px;font-size:12px}
+.subunits{margin-top:-4px;padding:8px 12px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.subunits[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -143,6 +147,7 @@ footer{color:var(--muted);font-size:14px;padding:0 0 40px}
     </div>
   </div>
   <nav class="units" id="units" aria-label="בחירת יחידה"><span class="lbl">יחידה:</span></nav>
+  <nav class="units subunits" id="subunits" aria-label="תפריט משני" hidden></nav>
   <h1 id="unit-title"></h1>
   <div class="chips"><span class="pill" id="updated"></span></div>
 </div></header>
@@ -194,7 +199,7 @@ footer{color:var(--muted);font-size:14px;padding:0 0 40px}
     <p class="lead">חיפוש מושג, פסק דין (לפי שם) או כלל משפטי במאגרי הידע של כל היחידות, המסכמים את מצגות השיעורים ואת הקלטותיהם. כל תוצאה מפנה ליחידה, לשיעור, לפרק ולחותמת הזמן בהקלטה. החיפוש אינו כולל את שאלות התרגול והאירועים.</p>
     <div class="search-box">
       <label for="q-search" class="count">מילות חיפוש (כל המילים חייבות להופיע)</label>
-      <input type="search" id="q-search" autocomplete="off" placeholder="למשל: עמותה, דואליות נורמטיבית, יזמות נסתרת">
+      <input type="search" id="q-search" autocomplete="off" placeholder="למשל: עמותה, דואליות נורמטיבית, הרמת מסך">
       <div class="count" id="s-count" aria-live="polite"></div>
     </div>
     <div id="s-list" style="display:flex;flex-direction:column;gap:12px"></div>
@@ -205,6 +210,7 @@ footer{color:var(--muted);font-size:14px;padding:0 0 40px}
 <script src="/units/u1.js"></script>
 <script src="/units/u2.js"></script>
 <script src="/units/y1.js"></script>
+<script src="/units/y2.js"></script>
 <script src="/app.js"></script>
 </body>
 </html>
